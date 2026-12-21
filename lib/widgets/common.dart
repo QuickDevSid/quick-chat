@@ -78,7 +78,7 @@ class Avatar extends StatelessWidget {
               width: 14,
               height: 14,
               decoration: BoxDecoration(
-                color: const Color(0xFF25D366),
+                color: ChatColors.erpAccent,
                 shape: BoxShape.circle,
                 border: Border.all(color: context.scheme.surface, width: 2),
               ),

@@ -16,30 +16,39 @@ class ChatColors extends ThemeExtension<ChatColors> {
 
   final Color wallpaper, doodle, mine, theirs, chip, field, muted, accent, accentSoft;
 
+  /// CityLink ERP palette (same values as the web chat in `build/css/chat.css`).
+  static const erpPrimary = Color(0xFF276868);
+  static const erpPrimaryDark = Color(0xFF1D5050);
+  static const erpAccent = Color(0xFF1ABB9C);
+  static const erpTint = Color(0xFFEEF6F5);
+  static const erpBorder = Color(0xFFE4ECEC);
+  static const erpText = Color(0xFF1F2D2D);
+  static const erpMuted = Color(0xFF7B8A8A);
+
   static const read = Color(0xFF53BDEB);
 
   static const light = ChatColors(
-    wallpaper: Color(0xFFF5F1EB),
-    doodle: Color(0xFFE7DFD3),
-    mine: Color(0xFFD9FDD3),
+    wallpaper: Color(0xFFEEF6F5),
+    doodle: Color(0xFFDCEAE8),
+    mine: Color(0xFFCFE8E3),
     theirs: Colors.white,
     chip: Colors.white,
-    field: Color(0xFFF6F5F3),
-    muted: Color(0xFF667781),
-    accent: Color(0xFF1B8755),
-    accentSoft: Color(0xFFD8FDD2),
+    field: Color(0xFFF1F6F6),
+    muted: erpMuted,
+    accent: erpPrimary,
+    accentSoft: Color(0xFFDDEEEB),
   );
 
   static const dark = ChatColors(
-    wallpaper: Color(0xFF0B141A),
-    doodle: Color(0xFF15212A),
-    mine: Color(0xFF144D37),
-    theirs: Color(0xFF1F2C34),
-    chip: Color(0xFF182229),
-    field: Color(0xFF1F272A),
-    muted: Color(0xFF8D9598),
-    accent: Color(0xFF21C063),
-    accentSoft: Color(0xFF103529),
+    wallpaper: Color(0xFF0A1414),
+    doodle: Color(0xFF122120),
+    mine: Color(0xFF1D5050),
+    theirs: Color(0xFF1A2828),
+    chip: Color(0xFF152222),
+    field: Color(0xFF1A2828),
+    muted: Color(0xFF8FA3A3),
+    accent: erpAccent,
+    accentSoft: Color(0xFF133634),
   );
 
   @override
@@ -57,23 +66,29 @@ extension ChatTheme on BuildContext {
 ThemeData buildTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   final colors = dark ? ChatColors.dark : ChatColors.light;
-  final surface = dark ? const Color(0xFF0B1014) : Colors.white;
-  final text = dark ? const Color(0xFFE9EDEF) : const Color(0xFF0A0A0A);
+  final surface = dark ? const Color(0xFF0D1717) : Colors.white;
+  final text = dark ? const Color(0xFFE6EEEE) : ChatColors.erpText;
 
-  final scheme = ColorScheme.fromSeed(seedColor: const Color(0xFF1B8755), brightness: brightness).copyWith(
+  final scheme = ColorScheme.fromSeed(seedColor: ChatColors.erpPrimary, brightness: brightness).copyWith(
     primary: colors.accent,
-    onPrimary: dark ? const Color(0xFF0B1014) : Colors.white,
+    onPrimary: dark ? const Color(0xFF0A1414) : Colors.white,
     surface: surface,
     onSurface: text,
     onSurfaceVariant: colors.muted,
-    surfaceContainer: dark ? const Color(0xFF12181C) : Colors.white,
+    surfaceContainer: dark ? const Color(0xFF111C1C) : Colors.white,
     secondaryContainer: colors.accentSoft,
-    onSecondaryContainer: dark ? const Color(0xFFD8FDD2) : const Color(0xFF15603E),
+    onSecondaryContainer: dark ? const Color(0xFFD6F3EE) : ChatColors.erpPrimaryDark,
   );
 
   return ThemeData(
     colorScheme: scheme,
     scaffoldBackgroundColor: surface,
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: colors.accent),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? scheme.onPrimary : null),
+      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? colors.accent : null),
+    ),
+    textSelectionTheme: TextSelectionThemeData(cursorColor: colors.accent, selectionHandleColor: colors.accent),
     extensions: [colors],
     appBarTheme: AppBarTheme(
       backgroundColor: surface,

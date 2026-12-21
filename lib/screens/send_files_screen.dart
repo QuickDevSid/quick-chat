@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/api.dart';
 import '../core/models.dart';
+import '../theme.dart';
 
 /// A file chosen to be sent, already checked for type and size.
 typedef ChosenFile = ({String path, String name, int size});
@@ -36,7 +37,7 @@ class _SendFilesScreenState extends State<SendFilesScreen> {
     return Theme(
       data: ThemeData(
         brightness: Brightness.dark,
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1B8755), brightness: Brightness.dark),
+        colorScheme: ColorScheme.fromSeed(seedColor: ChatColors.erpAccent, brightness: Brightness.dark),
       ),
       child: Scaffold(
         backgroundColor: Colors.black,
