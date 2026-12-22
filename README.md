@@ -9,8 +9,8 @@ All addresses are in one file: [lib/config.dart](lib/config.dart).
 
 | What | Address |
 |---|---|
-| CityLink ERP | https://seekhelp.in/citylink/ |
-| App API | https://seekhelp.in/citylink/chat-app/ |
+| CityLink ERP | https://seekhelp.in/cargo-compare-ai/ |
+| App API | https://seekhelp.in/cargo-compare-ai/chat-app/ |
 | Socket.IO server | https://codestudiodev.com/socket-io-server/socket.io |
 | Socket.IO namespace / project | `/chat` / `cargocompare` |
 
@@ -40,7 +40,7 @@ Against a local XAMPP server, with the phone connected by USB:
 
 ```sh
 adb reverse tcp:8080 tcp:80
-flutter run --dart-define=CITYLINK_URL=http://localhost:8080/citylink/
+flutter run --dart-define=CITYLINK_URL=http://localhost:8080/cargo-compare-ai/
 ```
 
 Plain `http` works in debug builds only.

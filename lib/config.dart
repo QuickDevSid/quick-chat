@@ -7,8 +7,8 @@ library;
 /// CityLink ERP. Login, messages, files and staff photos: `<cityLinkUrl>chat-app/...`
 ///
 /// For a test against XAMPP, with the phone on USB (see README.md):
-/// `flutter run --dart-define=CITYLINK_URL=http://localhost:8080/citylink/`
-const cityLinkUrl = String.fromEnvironment('CITYLINK_URL', defaultValue: 'https://seekhelp.in/citylink/');
+/// `flutter run --dart-define=CITYLINK_URL=http://localhost:8080/cargo-compare-ai/`
+const cityLinkUrl = String.fromEnvironment('CITYLINK_URL', defaultValue: 'https://seekhelp.in/cargo-compare-ai/');
 
 /// Socket.IO server for live messages and typing, the same one the web chat uses.
 /// Full address: https://codestudiodev.com/socket-io-server/socket.io
